@@ -1,0 +1,46 @@
+# Central hyperparameter configuration — edit here; no values are hardcoded in model files.
+
+seed: 42
+
+data:
+  data_dir: ./data          # Where datasets are cached
+  val_split: 0.15           # Fraction of training data held out for validation
+  num_workers: 0            # DataLoader workers; 0 = safe on Windows; increase on Linux/Mac
+
+checkpoints:
+  dir: ./checkpoints        # Where best model weights are saved
+
+logs:
+  dir: ./logs               # Where training_log.txt and smoke_test_log.txt are written
+
+# ─── CNN ─── CIFAR-10 image classification ─────────────────────────────────
+cnn:
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  num_epochs: 20
+
+# ─── RNN ─── AG News text classification (BiLSTM) ──────────────────────────
+rnn:
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  num_epochs: 10
+  embed_dim: 100            # Word embedding dimension
+  hidden_dim: 128           # LSTM hidden state size (×2 for bidirectional output)
+  num_layers: 1
+  rnn_type: lstm            # 'lstm' or 'gru'
+  bidirectional: true
+  dropout: 0.5
+  max_length: 128           # Truncate / pad sequences to this length
+  min_freq: 2               # Minimum token frequency for vocabulary inclusion
+
+# ─── Transformer ─── AG News text classification (DistilBERT) ──────────────
+transformer:
+  model_name: distilbert-base-uncased
+  batch_size: 8
+  lr: 0.00002               # 2e-5 — standard for fine-tuning BERT-family models
+  weight_decay: 0.01
+  num_epochs: 3
+  max_length: 128
+  subset_fraction: 0.1      # CPU memory constraint: 10% of data = ~10k examples

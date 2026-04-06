@@ -1,0 +1,28 @@
+# Core DL framework — install GPU build separately if CUDA is available:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# NLP
+transformers>=4.30.0        # HuggingFace Transformers (DistilBERT)
+datasets>=2.14.0            # HuggingFace Datasets (AG News download)
+
+# NOTE: torchtext is NOT compatible with torch>=2.5.  The project uses a
+#       built-in SimpleVocab (src/utils/vocab.py) instead.
+
+# Numerics / evaluation
+numpy>=1.24.0
+scikit-learn>=1.2.0
+
+# Visualisation / config
+matplotlib>=3.7.0
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# Demo web app
+flask>=3.0.0
+pillow>=9.0.0
+
+# Notebooks (optional)
+jupyter>=1.0.0

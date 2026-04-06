@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 — Signal Lost</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0F; --green: #00FF88; --cyan: #00D4FF;
+      --magenta: #FF00FF; --red: #FF3366; --text: #c8ffd4; --muted: #4a6b4a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.18) 2px, rgba(0,0,0,.18) 4px);
+    }
+    canvas { position: fixed; inset: 0; z-index: 0; opacity: .35; pointer-events: none; }
+    .content { position: relative; z-index: 1; padding: 40px 20px; }
+    .err-code {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(5rem, 18vw, 10rem); font-weight: 900; line-height: 1;
+      color: var(--red);
+      text-shadow: 0 0 30px var(--red), 0 0 80px rgba(255,51,102,.3);
+      animation: glitch 4s ease-in-out infinite;
+    }
+    @keyframes glitch {
+      0%,100% { text-shadow: 0 0 30px var(--red), 0 0 80px rgba(255,51,102,.3); transform: none; }
+      20% { text-shadow: -3px 0 var(--magenta), 3px 0 var(--cyan); transform: skewX(.5deg); }
+      40% { text-shadow: 3px 0 var(--magenta), -3px 0 var(--cyan); transform: skewX(-.4deg); }
+      60% { text-shadow: 0 0 30px var(--red); transform: none; }
+    }
+    .err-msg {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(.9rem, 2.5vw, 1.3rem); font-weight: 700;
+      color: var(--cyan); letter-spacing: 4px; text-transform: uppercase;
+      margin: 16px 0 8px;
+      text-shadow: 0 0 12px var(--cyan);
+    }
+    .err-sub {
+      font-size: .8rem; color: var(--muted); margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+    .err-sub::before { content: '// '; opacity: .5; }
+    .back-btn {
+      display: inline-block; padding: 14px 36px;
+      border: 1px solid var(--green); color: var(--green);
+      font-family: 'Orbitron', monospace; font-size: .78rem;
+      font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      text-decoration: none;
+      clip-path: polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+      background: rgba(0,255,136,.08);
+      box-shadow: 0 0 20px rgba(0,255,136,.2);
+      transition: background .2s, box-shadow .2s;
+    }
+    .back-btn:hover {
+      background: rgba(0,255,136,.18);
+      box-shadow: 0 0 40px rgba(0,255,136,.4);
+    }
+    .terminal {
+      margin: 32px auto 0; max-width: 420px;
+      background: rgba(0,0,0,.6); border: 1px solid rgba(0,255,136,.15);
+      border-left: 2px solid var(--green); padding: 16px 20px;
+      text-align: left; font-size: .75rem; color: var(--muted);
+      line-height: 2;
+    }
+    .t-green { color: var(--green); }
+    .t-red   { color: var(--red); }
+    .t-cyan  { color: var(--cyan); }
+    .cursor  { animation: blink 1s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  </style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="content">
+  <div class="err-code">404</div>
+  <p class="err-msg">Signal Lost</p>
+  <p class="err-sub">The endpoint you requested does not exist</p>
+  <a href="/" class="back-btn">⚡ Return to Base</a>
+  <div class="terminal">
+    <div><span class="t-green">$</span> GET <span class="t-red">{{ request.path }}</span></div>
+    <div><span class="t-cyan">status</span>: 404 Not Found</div>
+    <div><span class="t-cyan">models</span>: CNN · BiLSTM · DistilBERT</div>
+    <div><span class="t-cyan">hint</span>: Try <a href="/" style="color:var(--green)">/ </a>or <a href="/#nlp" style="color:var(--green)">/classify</a></div>
+    <div><span class="cursor">_</span></div>
+  </div>
+</div>
+<script>
+const c=document.getElementById('bg'),ctx=c.getContext('2d');
+let W,H,nodes=[];
+function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+for(let i=0;i<40;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1.5+Math.random()*1.5});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;});
+  for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+    const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<140){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(255,51,102,${.15*(1-d/140)})`;ctx.lineWidth=.7;ctx.stroke();}
+  }
+  nodes.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle='rgba(255,51,102,.8)';ctx.fill();});
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# ── Large model checkpoints (re-create via train.py) ─────────────────────────
+# DistilBERT checkpoint is 254 MB — too large for GitHub without LFS
+checkpoints/transformer_agnews_best.pth
+
+# ── Datasets (auto-downloaded on first run) ───────────────────────────────────
+data/
+
+# ── HuggingFace / torch cache ────────────────────────────────────────────────
+.cache/
+*.cache
+
+# ── Logs (kept local) ────────────────────────────────────────────────────────
+logs/
+
+# ── OS artefacts ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Pytest / coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ── Misc artefacts ───────────────────────────────────────────────────────────
+/index.html
+*.tmp
